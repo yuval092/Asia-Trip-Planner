@@ -1,0 +1,503 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-sora), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* v3 surface & text tokens */
+  --color-app: var(--surface-1);
+  --color-fg: var(--text-primary);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+  --color-brand: var(--brand-primary);
+  --color-brand-gradient: var(--brand-gradient);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* shadcn compatibility */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #e11d48;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #e11d48;
+  --chart-1: #e11d48;
+  --chart-2: #ea580c;
+  --chart-3: #f59e0b;
+  --chart-4: #0891b2;
+  --chart-5: #0d9488;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #e11d48;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fff1f2;
+  --sidebar-accent-foreground: #9f1239;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #e11d48;
+
+  /* v3 Brand — warm sunset gradient */
+  --brand-primary: #e11d48;
+  --brand-secondary: #ea580c;
+  --brand-tertiary: #f59e0b;
+  --brand-gradient: linear-gradient(135deg, #e11d48, #ea580c, #f59e0b);
+  --brand-gradient-soft: linear-gradient(135deg, #fff1f2, #fff7ed, #fef3c7);
+
+  /* v3 Semantic */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+  --color-info: #0891b2;
+
+  /* v3 Surface */
+  --surface-0: #ffffff;
+  --surface-1: #f8fafc;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+
+  /* v3 Text */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  /* A11y-16: bumped from #64748b → #475569 for WCAG AA on 10px labels. */
+  --text-tertiary: #475569;
+  /* A11y-16: bumped from #94a3b8 → #64748b for WCAG AA on 10px labels. */
+  --text-muted: #64748b;
+
+  /* v3 Country colors */
+  --country-TH: #e11d48;
+  --country-VN: #059669;
+  --country-IN: #ea580c;
+  --country-NP: #92400e;
+  --country-PH: #0891b2;
+  --country-JP: #db2777;
+  --country-ID: #7c3aed;
+  --country-MN: #0d9488;
+  --country-CN: #b45309;
+  --country-TW: #be185d;
+  --country-LK: #15803d;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  --primary: #f43f5e;
+  --primary-foreground: #0f172a;
+  --secondary: #334155;
+  --secondary-foreground: #f1f5f9;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #334155;
+  --accent-foreground: #f1f5f9;
+  --destructive: #f87171;
+  --border: #475569;
+  --input: #334155;
+  --ring: #f43f5e;
+  --chart-1: #f43f5e;
+  --chart-2: #fb923c;
+  --chart-3: #fbbf24;
+  --chart-4: #22d3ee;
+  --chart-5: #2dd4bf;
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #f43f5e;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #334155;
+  --sidebar-accent-foreground: #fda4af;
+  --sidebar-border: #334155;
+  --sidebar-ring: #f43f5e;
+
+  --brand-primary: #f43f5e;
+  --brand-secondary: #fb923c;
+  --brand-tertiary: #fbbf24;
+  --brand-gradient: linear-gradient(135deg, #f43f5e, #fb923c, #fbbf24);
+  --brand-gradient-soft: linear-gradient(135deg, #1e293b, #1e293b, #1e293b);
+
+  --surface-0: #1e293b;
+  --surface-1: #0f172a;
+  --surface-2: #334155;
+  --surface-3: #475569;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
+
+  --country-TH: #f43f5e;
+  --country-VN: #34d399;
+  --country-IN: #fb923c;
+  --country-NP: #d97706;
+  --country-PH: #22d3ee;
+  --country-JP: #f472b6;
+  --country-ID: #a78bfa;
+  --country-MN: #2dd4bf;
+  --country-CN: #fbbf24;
+  --country-TW: #f472b6;
+  --country-LK: #4ade80;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-app text-fg;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-3);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+/* ── v3 utility classes ─────────────────────────────────────────────────── */
+.bg-app { background-color: var(--surface-1); }
+.bg-surface-0 { background-color: var(--surface-0); }
+.bg-surface-1 { background-color: var(--surface-1); }
+.bg-surface-2 { background-color: var(--surface-2); }
+.bg-surface-3 { background-color: var(--surface-3); }
+.text-fg { color: var(--text-primary); }
+.text-primary-c { color: var(--text-primary); }
+.text-secondary-c { color: var(--text-secondary); }
+.text-tertiary-c { color: var(--text-tertiary); }
+.text-muted-c { color: var(--text-muted); }
+.border-surface-3 { border-color: var(--surface-3); }
+.font-heading { font-family: var(--font-sora), system-ui, sans-serif; }
+.font-mono-c { font-family: var(--font-mono), monospace; }
+.brand-gradient { background: var(--brand-gradient); }
+.brand-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Map pin styles ──────────────────────────────────────────────────── */
+.region-pin { background: transparent !important; border: none !important; }
+.region-pin .pin-body {
+  width: 28px; height: 28px;
+  background: var(--pin-color, #e11d48);
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.1s ease;
+  font-family: var(--font-sora), sans-serif;
+}
+.region-pin .pin-body .pin-emoji {
+  transform: rotate(45deg);
+  font-size: 13px;
+  line-height: 1;
+}
+.region-pin .pin-badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 15px; height: 15px;
+  background: #fff; color: #0f172a;
+  border: 1.5px solid var(--pin-color, #e11d48);
+  border-radius: 50%;
+  font-size: 9px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-inter), sans-serif;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.region-pin.visited .pin-body { transform: rotate(-45deg) scale(1.1); }
+.region-pin.selected .pin-body {
+  transform: rotate(-45deg) scale(1.25);
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.3), 0 2px 6px rgba(0,0,0,0.3);
+}
+.region-pin:hover .pin-body { transform: rotate(-45deg) scale(1.15); }
+
+/* v5.0 — pin state variants for better map readability */
+.pin-body.pin-visited {
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  z-index: 10;
+}
+.pin-body.pin-available {
+  opacity: 0.7;
+  border-width: 2px;
+}
+.pin-body.pin-faded {
+  opacity: 0.35;
+  background: #94a3b8 !important;
+  border-color: #cbd5e1;
+  width: 20px; height: 20px;
+}
+.pin-body.pin-faded .pin-emoji { font-size: 10px; }
+.pin-body.pin-hidden {
+  opacity: 0.25;
+  background: #cbd5e1 !important;
+  border: 1.5px dashed #94a3b8;
+  width: 18px; height: 18px;
+}
+.pin-body.pin-hidden .pin-emoji { font-size: 9px; }
+.region-pin.hidden-pin:hover .pin-body { transform: rotate(-45deg) scale(1.1); }
+
+/* ── Route line animation ────────────────────────────────────────────── */
+.route-line {
+  stroke-dasharray: 10 6;
+  animation: dash 1.2s linear infinite;
+}
+@keyframes dash { to { stroke-dashoffset: -16; } }
+
+/* ── Leaflet adjustments ─────────────────────────────────────────────────── */
+.leaflet-container {
+  font-family: var(--font-inter), sans-serif;
+  background: var(--surface-2);
+}
+.leaflet-control-zoom { border: none !important; }
+.leaflet-control-zoom a {
+  background: var(--surface-0) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--surface-3) !important;
+}
+.leaflet-control-attribution {
+  background: var(--surface-0) !important;
+  color: var(--text-tertiary) !important;
+  font-size: 9px !important;
+}
+.dark .leaflet-control-attribution a { color: var(--text-secondary) !important; }
+
+/* ── Recharts dark mode ──────────────────────────────────────────────────── */
+.dark .recharts-cartesian-axis-tick text { fill: var(--text-tertiary); }
+.recharts-cartesian-axis-tick text { fill: var(--text-tertiary); }
+.recharts-default-tooltip {
+  background-color: var(--surface-0) !important;
+  border-color: var(--surface-3) !important;
+  border-radius: 8px !important;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .route-line { animation: none; }
+  /* A11y-15: also disable framer-motion + all other animations/transitions. */
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ── Markdown / Docs rendering (Task 6 — colorful, styled) ────────────────── */
+/* Since @tailwindcss/typography is not installed, we style .prose manually. */
+.prose { color: var(--text-secondary); line-height: 1.7; font-size: 14px; }
+.prose.max-w-none { max-width: none; }
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  font-family: var(--font-sora), system-ui, sans-serif;
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.8em;
+  margin-bottom: 0.6em;
+  scroll-margin-top: 70px;
+}
+.prose h1 {
+  font-size: 1.9em;
+  font-weight: 800;
+  padding-bottom: 0.3em;
+  border-bottom: 3px solid var(--brand-primary);
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.prose h2 {
+  font-size: 1.5em;
+  padding-bottom: 0.2em;
+  border-bottom: 2px solid var(--surface-3);
+  color: var(--brand-primary);
+}
+.prose h3 {
+  font-size: 1.25em;
+  color: var(--brand-secondary);
+}
+.prose h4 { font-size: 1.1em; color: var(--brand-tertiary); }
+.prose h5, .prose h6 { font-size: 1em; color: var(--text-primary); }
+
+.prose h1:first-child, .prose h2:first-child { margin-top: 0; }
+
+.prose p { margin: 0.8em 0; color: var(--text-secondary); }
+
+.prose a {
+  color: var(--brand-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-tertiary);
+  text-underline-offset: 2px;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+.prose a:hover { color: var(--brand-secondary); }
+
+.prose strong { color: var(--text-primary); font-weight: 700; }
+.prose em { color: var(--text-primary); font-style: italic; }
+
+.prose ul, .prose ol { margin: 0.8em 0; padding-left: 1.5em; }
+.prose ul { list-style: none; }
+.prose ul li {
+  position: relative;
+  padding-left: 1.2em;
+  margin: 0.3em 0;
+  color: var(--text-secondary);
+}
+.prose ul li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+.prose ol { list-style: decimal; }
+.prose ol li { margin: 0.3em 0; color: var(--text-secondary); }
+.prose ol li::marker { color: var(--brand-primary); font-weight: 700; }
+
+.prose code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  background: var(--surface-2);
+  color: var(--brand-primary);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--surface-3);
+}
+.prose pre {
+  background: var(--surface-1);
+  border: 1px solid var(--surface-3);
+  border-radius: 8px;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: 0.85em;
+}
+
+.prose blockquote {
+  border-left: 4px solid var(--brand-tertiary);
+  background: var(--surface-1);
+  padding: 0.8em 1.2em;
+  margin: 1em 0;
+  border-radius: 0 8px 8px 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.prose blockquote p { margin: 0.3em 0; }
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.9em;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.prose thead { background: var(--brand-gradient); }
+.prose th {
+  color: #fff;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.6em 0.9em;
+  border: none;
+}
+.prose td {
+  padding: 0.5em 0.9em;
+  border-bottom: 1px solid var(--surface-3);
+  color: var(--text-secondary);
+}
+.prose tbody tr:nth-child(even) { background: var(--surface-1); }
+.prose tbody tr:hover { background: var(--surface-2); }
+
+.prose hr {
+  border: none;
+  height: 2px;
+  background: var(--brand-gradient);
+  margin: 2em 0;
+  border-radius: 1px;
+  opacity: 0.5;
+}
+
+.prose img { max-width: 100%; border-radius: 8px; margin: 1em 0; }
+
+/* Dark mode adjustments for prose */
+.dark .prose h2 { color: var(--brand-primary); }
+.dark .prose h3 { color: var(--brand-secondary); }
+
+/* Task 8: ensure AlertDialog overlays sit above the Leaflet map (z-1000)
+   and all other UI. Radix portals to the document root, but Leaflet's
+   panes can still capture pointer events without this. */
+[data-radix-popper-content-wrapper] { z-index: 9999 !important; }
+[data-radix-overlay] { z-index: 9998 !important; }

@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// v4.0 Pillar 2 — Backend & Persistence
+//
+// Session-less ownership model: each trip is keyed by an `owner_token` (a UUID
+// generated client-side and stored in localStorage). The token acts as a
+// capability: whoever has it can mutate the trip. This avoids needing OAuth
+// (next-auth) setup while still demonstrating the full CRUD + share + export
+// pipeline.
+// ───────────────────────────────────────────────────────────────────────────
+
+model Trip {
+  id          String   @id @default(cuid())
+  owner_token String
+  name        String
+  start_date  String
+  settings    String // JSON-serialized UserSettings
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  visits     Visit[]
+  shareLinks ShareLink[]
+
+  @@index([owner_token])
+}
+
+model Visit {
+  id             String  @id @default(cuid())
+  trip_id        String
+  region_id      String
+  start_date     String
+  end_date       String
+  duration_days  Int
+  gap_days_before Int
+  is_transit     Boolean @default(false)
+  order_idx      Int
+
+  trip Trip @relation(fields: [trip_id], references: [id], onDelete: Cascade)
+
+  @@index([trip_id])
+}
+
+model ShareLink {
+  id         String   @id @default(cuid())
+  trip_id    String
+  short_code String   @unique
+  created_at DateTime @default(now())
+  expires_at DateTime
+
+  trip Trip @relation(fields: [trip_id], references: [id], onDelete: Cascade)
+
+  @@index([trip_id])
+}

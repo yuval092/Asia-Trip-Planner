@@ -1,0 +1,47 @@
+# ───────────────────────────────────────────────────────────────────────────
+# Asia Backpacking Trip Planner — docker-compose.yml
+#
+# Microservices-style layout. SQLite is file-based so it does not need its
+# own container service; instead the `db-data` named volume is mounted into
+# the app container at /app/db so the SQLite file persists across rebuilds
+# and restarts.
+#
+# Usage:
+#   docker compose up          # build (if needed) + run, foreground
+#   docker compose up -d       # detached
+#   docker compose down        # stop + remove containers (volume preserved)
+#   docker compose down -v     # stop + remove containers AND wipe db volume
+# ───────────────────────────────────────────────────────────────────────────
+services:
+  app:
+    # Build the image from the Dockerfile in the project root.
+    build: .
+    container_name: asia-backpacker
+    ports:
+      - "3000:3000"
+    volumes:
+      # Named volume → persists the SQLite DB file across container lifecycle.
+      - db-data:/app/db
+    environment:
+      # Absolute path so Prisma resolves it regardless of schema file location.
+      - DATABASE_URL=file:/app/db/dev.db
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    restart: unless-stopped
+    healthcheck:
+      # Hit the Next.js root route; a 2xx means the server is up.
+      # Exec form (no shell) avoids quoting headaches.
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  db-data:
+    name: asia-backpacker-db

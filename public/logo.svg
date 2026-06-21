@@ -1,0 +1,26 @@
+<svg width="240" height="48" viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Asia Backpacker Trip Planner">
+  <defs>
+    <linearGradient id="ab-brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="50%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <!-- Pin icon scaled from 64×64 down to 40×40 and offset to vertically centre in 48px -->
+  <g transform="translate(4, 4) scale(0.625)">
+    <path
+      d="M 32 6 C 20.5 6 11 15.5 11 27 C 11 43 32 58 32 58 C 32 58 53 43 53 27 C 53 15.5 43.5 6 32 6 Z"
+      fill="url(#ab-brand)"
+    />
+    <circle cx="32" cy="26" r="13" fill="#fff"/>
+    <circle cx="36" cy="19.5" r="2.6" fill="#ea580c"/>
+    <path
+      d="M 20 35.5 L 26 25.5 L 29.5 30 L 32 24 L 34.5 30 L 38 25.5 L 44 35.5 Z"
+      fill="url(#ab-brand)"
+    />
+    <path d="M 32 24 L 30.6 27 L 33.4 27 Z" fill="#fff"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="56" y="22" font-family="Sora, system-ui, sans-serif" font-size="18" font-weight="800" fill="#0f172a">Asia Backpacker</text>
+  <text x="56" y="38" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500" fill="#64748b">Trip Planner v3.0</text>
+</svg>
